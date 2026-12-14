@@ -1,0 +1,4 @@
+# The supplied judge environment is sufficient for submission.py
+# (it only needs torch + transformers, both pinned by the organizers).
+# For the public practice runs on Colab, use benchmark/setup_t4.py,
+# which installs benchmark/requirements-t4.txt.

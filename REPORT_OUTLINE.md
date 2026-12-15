@@ -62,11 +62,37 @@ and verify the guards (exact fraction; makespan vs baseline):
 
 ## 5. Contributions and disclosure
 
-- TODO: List each member's contributions.
-- TODO: List reused organizer code (baseline policy spec, workload
-  preparation, driver contract) and libraries.
-- TODO: Disclose AI-assisted coding precisely (what was generated vs
-  what the team designed/debug-verified). Example:
-  "AI assistance was used to draft engine boilerplate and CPU tests;
+Team: **ixd!d** — VJTI, Mumbai.
+
+- Shubham Patil: engine/scheduler design and implementation
+  (`submission.py` — batched decode, decode-aware chunked prefill,
+  shortest-first admission, exact prefix-KV reuse), practice driver
+  and metrics (`run_practice.py`), CPU exactness tests, Colab T4
+  practice runs (`results/practice.json`), and debugging the CUDA OOM
+  (`torch.no_grad()` fix).
+- TODO (team): add remaining members' names and contributions, if any.
+- Reused organizer material: problem statement, baseline policy spec,
+  workload data (`public-workloads.json`) and benchmark kit
+  (`benchmark/prepare_inputs.py`, `benchmark/setup_t4.py`, pinned
+  requirements). Libraries: PyTorch and Hugging Face Transformers
+  (target model Qwen/Qwen2.5-1.5B).
+- AI disclosure (rewrite in your own words in `report.pdf`): AI coding
+  assistance was used for boilerplate and testing/debugging support
+  (including CPU-test drafting and diagnosing the `no_grad` CUDA OOM);
   scheduler constants were tuned from our T4 measurements and all
-  report text/interpretation below is our own."
+  report text/interpretation is the team's own.
+
+### References (verify before citing in `report.pdf`)
+
+- Yu et al., *Orca: A Distributed Serving System for Transformer-Based
+  Generative Models*, OSDI 2022 — iteration-level/continuous batching:
+  https://www.usenix.org/conference/osdi22/presentation/yu
+- Agrawal et al., *Taming Throughput-Latency Tradeoff in LLM Inference
+  with Sarathi-Serve*, arXiv:2403.02310 — chunked prefill:
+  https://arxiv.org/abs/2403.02310
+- Kwon et al., *Efficient Memory Management for Large Language Model
+  Serving with PagedAttention* (vLLM), SOSP 2023, arXiv:2309.06180 —
+  KV-cache management/sharing: https://arxiv.org/abs/2309.06180
+- Zheng et al., *SGLang: Efficient Execution of Structured Language
+  Model Programs*, arXiv:2312.07104 — RadixAttention prefix reuse:
+  https://arxiv.org/abs/2312.07104

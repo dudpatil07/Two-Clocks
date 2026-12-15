@@ -1,7 +1,7 @@
 # Drafts on Two Clocks — submission
 
 _IIPC Winter Hackathon · AI inference systems challenge_
-Team: _TODO: names / college_
+Team: **ixd!d** — Shubham Patil · VJTI, Mumbai
 
 ## Idea in one paragraph
 
@@ -87,10 +87,27 @@ official numbers must come from a Colab T4 (step 4 above).
   fresh state per `make_engine` call, no cross-replay reuse, no
   request-ID or future-arrival peeking.
 
+## Related research
+
+- Yu et al., *Orca: A Distributed Serving System for Transformer-Based
+  Generative Models*, OSDI 2022 — iteration-level (continuous) batching:
+  https://www.usenix.org/conference/osdi22/presentation/yu
+- Agrawal et al., *Taming Throughput-Latency Tradeoff in LLM Inference
+  with Sarathi-Serve*, arXiv:2403.02310 — chunked prefill / stall-free
+  scheduling: https://arxiv.org/abs/2403.02310
+- Kwon et al., *Efficient Memory Management for Large Language Model
+  Serving with PagedAttention* (vLLM), SOSP 2023, arXiv:2309.06180 —
+  KV-cache memory management and sharing:
+  https://arxiv.org/abs/2309.06180
+- Zheng et al., *SGLang: Efficient Execution of Structured Language
+  Model Programs*, arXiv:2312.07104 — RadixAttention KV-prefix reuse:
+  https://arxiv.org/abs/2312.07104
+
 ## Credits / disclosure
 
-_Adapt to your team, e.g.:_ Problem statement, baseline policy,
-workload data and benchmark scripts © the hackathon organizers.
-Engine, scheduler and practice driver written for this hackathon.
-AI coding assistance was used for boilerplate and testing support;
-the report text and interpretation are the team's own.
+Team **ixd!d** (Shubham Patil), VJTI, Mumbai. Problem statement,
+baseline policy, workload data and benchmark scripts © the hackathon
+organizers. Engine, scheduler and practice driver written for this
+hackathon. AI coding assistance was used for boilerplate and
+testing/debugging support; the report text and interpretation are the
+team's own.

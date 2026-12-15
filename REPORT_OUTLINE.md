@@ -30,14 +30,18 @@ and verify the guards (exact fraction; makespan vs baseline):
 
 | Workload | Variant | Exact frac | p95 TTFT (ms) | p95 worst gap (ms) | Makespan (ms) | Peak MiB |
 | --- | --- | --- | --- | --- | --- | --- |
-| Burst | baseline | TODO | TODO | – | TODO | TODO |
-| Burst | optimized | TODO | TODO | – | TODO | TODO |
-| Burst | ablation | TODO | TODO | – | TODO | TODO |
-| Pressure | baseline | TODO | TODO | TODO | TODO | TODO |
-| Pressure | optimized | TODO | TODO | TODO | TODO | TODO |
-| Pressure | ablation | TODO | TODO | TODO | TODO | TODO |
+| Burst | baseline | 1.000 | 10113.2 | – | 14104.3 | 3076 |
+| Burst | optimized | 1.000 | 5002.2 | – | 6603.1 | 3335 |
+| Burst | ablation | 1.000 | 9035.9 | – | 14300.5 | 3100 |
+| Pressure | baseline | 1.000 | 14632.4 | 449.2 | 16312.0 | 3084 |
+| Pressure | optimized | 1.000 | 6900.6 | 197.6 | 8296.0 | 3441 |
+| Pressure | ablation | 1.000 | 14414.1 | 512.8 | 16473.1 | 3205 |
 
-- TODO: Link the raw `results/practice.json` and commit SHA.
+- Raw data: `results/practice.json` in this repo
+  (https://github.com/dudpatil07/Two-Clocks), generated on a Colab Tesla
+  T4 at commit `5c85c02` (torch 2.12.0+cu126, transformers 5.15.1,
+  target revision `8faed761d45a263340a0528343f099c05c9a4323`). All exact
+  fractions are 1.000 (min over trials also 1.000).
 - TODO: One or two sentences on methodology (warmup, fresh state,
   median of 3, peak-memory protocol).
 

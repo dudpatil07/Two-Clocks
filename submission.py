@@ -340,6 +340,7 @@ class _Engine:
         return len(chunk)
 
     # -- main entry ----------------------------------------------------------
+    @torch.no_grad()
     def step(self, arrivals: list[Request], emit: Callable[[str, int], None]) -> None:
         for a in arrivals:
             self.waiting.append(_Req(str(a["request_id"]), list(a["prompt_ids"]),

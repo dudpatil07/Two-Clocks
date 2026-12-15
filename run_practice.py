@@ -105,6 +105,7 @@ class BaselineEngine:
         if req.emitted >= req.output_tokens:
             req.state = "done"
 
+    @torch.no_grad()
     def step(self, arrivals, emit) -> None:
         for a in arrivals:
             self.waiting.append(_BaselineReq(str(a["request_id"]), list(a["prompt_ids"]),
@@ -150,6 +151,7 @@ def make_for_variant(context, variant: str):
 # --------------------------------------------------------------------------
 # Oracle: each request alone, 128-token prefill chunks, greedy argmax.
 # --------------------------------------------------------------------------
+@torch.no_grad()
 def oracle_tokens(model, device, request, chunk: int = 128) -> list[int]:
     prompt = list(request["prompt_ids"])
     tokens: list[int] = []
